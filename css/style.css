@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap');
+
+/* Reset básico para garantir que o layout fique limpo */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000; /* Fundo preto para destacar o gradiente */
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 100px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  
+  /* display: inline-block ajuda o navegador a calcular melhor o background-clip */
+  display: inline-block;
+  
+  /* Configuração do Gradiente */
+  background: linear-gradient(to right, #8B0000, #ff4d4d, #8B0000, #ff4d4d);
+  background-size: 200% auto;
+  
+  /* Aplicação do efeito no texto */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Suavização de renderização para evitar cortes em letras como 'D' */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Animação suave */
+  animation: animateGradient 5s linear infinite;
+  
+  /* Ajuste do cursor de digitação para combinar com o tema */
+  caret-color: #ff4d4d;
+}
+
+/* Animação que faz o gradiente "correr" pelo texto */
+@keyframes animateGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Responsividade para telas de celulares e tablets */
+@media (max-width: 900px) {
+  h1 {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 450px) {
+  h1 {
+    font-size: 40px;
+  }
+}
+
+/* --- ADICIONE ISTO PARA A CORREÇÃO NO CURSOR --- */
+h1[contenteditable="true"] {
+  caret-color: #ff4d4d; /* Força a cor do cursor (pode ser qualquer cor viva do seu gradiente) */
+}
